@@ -25,7 +25,7 @@ const Pagecontent = () => {
         description: ''
     });
 
-    // Filter and sort transactions
+
     const filteredTransactions = useMemo(() => {
         let filtered = transactions.filter(t => {
             const matchesSearch = t.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -34,7 +34,6 @@ const Pagecontent = () => {
             return matchesSearch && matchesType;
         });
 
-        // Sort
         filtered.sort((a, b) => {
             if (sortBy === 'date') return new Date(b.date) - new Date(a.date);
             if (sortBy === 'amount') return b.amount - a.amount;
@@ -45,7 +44,6 @@ const Pagecontent = () => {
         return filtered;
     }, [transactions, searchTerm, filterType, sortBy]);
 
-    // Calculate statistics
     const stats = useMemo(() => {
         const totalIncome = transactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
         const totalExpenses = transactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
@@ -137,14 +135,14 @@ const Pagecontent = () => {
                     <p className="text-sm text-gray-400 mt-2">This month</p>
                 </div>
 
-                {/* Expense Card */}
+           
                 <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border-t-4 border-red-500">
                     <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Total Expenses</h3>
                     <p className="text-3xl font-bold text-red-600 mt-2">${stats.totalExpenses.toFixed(2)}</p>
                     <p className="text-sm text-gray-400 mt-2">This month</p>
                 </div>
 
-                {/* Highest Spending Card */}
+            
                 <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border-t-4 border-amber-500">
                     <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Highest Spending</h3>
                     <p className="text-3xl font-bold text-amber-600 mt-2">{stats.highestCategory[0]}</p>
@@ -152,9 +150,8 @@ const Pagecontent = () => {
                 </div>
             </div>
 
-            {/* Visualizations */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                {/* Spending Breakdown */}
+      
                 <div className="bg-white rounded-2xl p-8 shadow-lg">
                     <h2 className="text-2xl font-bold text-gray-900 mb-6">Spending Breakdown</h2>
                     <div className="space-y-4">
@@ -184,7 +181,7 @@ const Pagecontent = () => {
                     </div>
                 </div>
 
-                {/* Balance Trend */}
+                
                 <div className="bg-white rounded-2xl p-8 shadow-lg">
                     <h2 className="text-2xl font-bold text-gray-900 mb-6">Financial Summary</h2>
                     <div className="space-y-4">
@@ -213,7 +210,7 @@ const Pagecontent = () => {
                 </div>
             </div>
 
-            {/* Insights Section */}
+           
             <div className="mb-8">
                 <h2 className="text-2xl font-bold text-gray-900 mb-6">Key Insights</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -238,7 +235,7 @@ const Pagecontent = () => {
                 </div>
             </div>
 
-            {/* Transactions Section */}
+           
             <div className="bg-white rounded-2xl p-8 shadow-lg">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                     <h2 className="text-2xl font-bold text-gray-900">Transactions</h2>
@@ -252,7 +249,7 @@ const Pagecontent = () => {
                     )}
                 </div>
 
-                {/* Add Transaction Form */}
+               
                 {role === 'admin' && showAddForm && (
                     <div className="mb-6 p-6 bg-gray-50 border-2 border-gray-200 rounded-xl">
                         <form onSubmit={handleAddTransaction}>
@@ -312,7 +309,7 @@ const Pagecontent = () => {
                     </div>
                 )}
 
-                {/* Filters and Search */}
+               
                 <div className="flex flex-col md:flex-row gap-4 mb-6">
                     <input
                         type="text"
@@ -341,7 +338,7 @@ const Pagecontent = () => {
                     </select>
                 </div>
 
-                {/* Transactions List */}
+                
                 {filteredTransactions.length > 0 ? (
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
